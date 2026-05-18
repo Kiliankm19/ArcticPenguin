@@ -1,15 +1,14 @@
 # 🌍 Webapp (Symfony + Docker)
 
-Webapp Symfony déployée via Docker Compose (Nginx + PHP-FPM + PostgreSQL).
+Symfony web application deployed using Docker Compose (Nginx + PHP-FPM + PostgreSQL).
 
 ## Structure
 
-- `docker-compose.yml` : stack Docker.
-- `docker/` : Dockerfile + conf Nginx.
-- `symfony/` : code de l’application.
+- `docker-compose.yml` : Docker stack configuration.
+- `docker/` : Dockerfile + Nginx configuration.
+- `symfony/` : application source code.
 
-## Démarrage
+## Startup
 
 ```bash
 docker compose up -d --build
-```

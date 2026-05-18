@@ -1,82 +1,87 @@
 # 🐧 arcticpenguin
 
-Projet final de formation qui illustre la conception et le déploiement d’une infrastructure complète, automatisée et sécurisée, combinant des outils de provisioning, de supervision et de CI/CD orientée sécurité.
+Final training project showcasing the design and deployment of a complete, automated and secure infrastructure, combining provisioning, monitoring and security-oriented CI/CD tooling.
 
-L’objectif est de construire un environnement cohérent infra + services reposant sur Ansible pour l’automatisation, Docker pour la conteneurisation (webapp Symfony, monitoring, Nextcloud), et des briques de sécurité avancées (Wazuh, Cloudflare Tunnel, PKI).
-​
-## ⚠️ Note de sécurité
-Ce repo contient des fichiers Ansible Vault pour un environnement de lab uniquement.
-Les secrets ne sont pas utilisés en production.
+The objective is to build a consistent infrastructure + services environment based on Ansible for automation, Docker for containerization (Symfony web application, monitoring stack, Nextcloud), and advanced security components (Wazuh, Cloudflare Tunnel, PKI).
+
+## ⚠️ Security Notice
+
+This repository contains Ansible Vault files intended for lab environments only.  
+Secrets are not used in production.
 
 ## 📚 Documentation
 
-- 🧱 Ansible (infra & services) : [ansible/README.md](ansible/README.md)
-- ☁️ Nextcloud : [nextcloud/README.md](nextcloud/README.md)
-- 📈 Monitoring : [monitoring/README.md](monitoring/README.md)
-- 🌍 Webapp : [webapp/README.md](webapp/README.md)
-- 🗺️ Schéma d’architecture : [docs/architecture.jpg](docs/architecture.jpg)
+- 🧱 Ansible (infrastructure & services): [ansible/README.md](ansible/README.md)
+- ☁️ Nextcloud: [nextcloud/README.md](nextcloud/README.md)
+- 📈 Monitoring: [monitoring/README.md](monitoring/README.md)
+- 🌍 Webapp: [webapp/README.md](webapp/README.md)
+- 🗺️ Architecture Diagram: [docs/architecture.jpg](docs/architecture.jpg)
 
-## 🧭 Contenu
+## 🧭 Overview
 
-**Ansible (infra & services)** : inventaire, variables, playbooks et rôles pour déployer un socle Linux + services (PKI Easy‑RSA, distribution de CA, monitoring, exporters, Cloudflare Tunnel, Nextcloud, Wazuh, webapp, Fail2ban).
+**Ansible (infrastructure & services):** inventory, variables, playbooks and roles used to deploy a Linux foundation and associated services (Easy-RSA PKI, CA distribution, monitoring, exporters, Cloudflare Tunnel, Nextcloud, Wazuh, webapp, Fail2ban).
 
-**Webapp Symfony (Docker Compose)** : stack PHP-FPM + Nginx + PostgreSQL (compose, Dockerfile, conf Nginx, code Symfony).
+**Symfony Web Application (Docker Compose):** PHP-FPM + Nginx + PostgreSQL stack (compose files, Dockerfile, Nginx configuration, Symfony source code).
 
-**Monitoring (Docker Compose)** : Prometheus, Grafana, Alertmanager, Blackbox Exporter.
+**Monitoring (Docker Compose):** Prometheus, Grafana, Alertmanager and Blackbox Exporter stack.
 
-**Nextcloud (conteneur + config)** : docker-compose Nextcloud et fichiers de configuration (Apache + exemple LDAPS).
+**Nextcloud (container + configuration):** Nextcloud docker-compose deployment and configuration files (Apache + LDAPS example).
 
-**Sécurité / PKI** : CA via Easy‑RSA, génération de certificats (LDAPS + certificats internes Nextcloud/Wazuh) et distribution de ca.crt sur les hôtes Linux.
+**Security / PKI:** Certificate Authority using Easy-RSA, certificate generation (LDAPS + internal certificates for Nextcloud/Wazuh) and deployment of `ca.crt` to Linux hosts.
 
-**Wazuh** : configuration serveur (indexer/manager/dashboard) pour superviser de la sécurité sur l’ensemble des environnements Linux, Windows et Docker. Grâce à l’intégration de règles de détection avancées (brute force, escalade de privilèges, connexions distantes), la connexion avec VirusTotal pour l’analyse automatique des menaces et l'analyse des logs du firewall centralisé pfSense.
+**Wazuh:** server configuration (indexer/manager/dashboard) used for centralized security monitoring across Linux, Windows and Docker environments. Includes advanced detection rules (brute force, privilege escalation, remote connections), VirusTotal integration for automated threat analysis, and centralized pfSense firewall log analysis.
 
-**CI sécurité** :
+**Security CI/CD:**
 
-- 🧪 Semgrep (SAST) : scan statique du code (Symfony/PHP) + Docker/config pour détecter des patterns de vulnérabilités.
-- 🧰 Trivy FS : scan du dépôt (vulnérabilités + mauvaises configurations), avec focus sur les niveaux `HIGH/CRITICAL`.
-- 🕵️ TruffleHog : détection de secrets exposés (diff sur PR ou scan complet sur push), avec `--only-verified`.
-- 📊 Les résultats Semgrep/Trivy sont publiés au format SARIF dans l’onglet **Security** de GitHub.
+- 🧪 Semgrep (SAST): static analysis for Symfony/PHP source code and Docker/configuration files to detect vulnerability patterns.
+- 🧰 Trivy FS: repository scanning (vulnerabilities + misconfigurations) with a focus on `HIGH/CRITICAL` severity levels.
+- 🕵️ TruffleHog: exposed secret detection (PR diff scan or full push scan) using `--only-verified`.
+- 📊 Semgrep and Trivy results are published in SARIF format within the GitHub **Security** tab.
 
-## 🎯 Périmètre
+## 🎯 Scope
 
-✅ Inclus : Ansible, stacks Docker (webapp, monitoring, nextcloud), Wazuh, PKI, Cloudflare Tunnel.  
-❌ Hors scope : pfSense/Suricata, Proxmox, AD/DC, stockage/backup externe (présents sur le schéma uniquement).
+✅ Included: Ansible, Docker stacks (webapp, monitoring, Nextcloud), Wazuh, PKI, Cloudflare Tunnel.  
+❌ Out of scope: pfSense/Suricata, Proxmox, AD/DC, external storage/backup systems (shown in the architecture diagram only).
 
 ## 🗺️ Architecture
 
-Schéma d’architecture du projet (contexte réseau + services).
+Project architecture diagram (network context + services).
 
-![Schéma d’architecture](docs/architecture.jpg)
+![Architecture Diagram](docs/architecture.jpg)
 
-​Le schéma illustre notamment une exposition via Cloudflare Tunnel et une segmentation (Server/DMZ), avec une webapp derrière un reverse-proxy et une base de données sur un réseau “back”.
+The diagram notably illustrates exposure through Cloudflare Tunnel and segmented environments (Server/DMZ), with a web application behind a reverse proxy and a database hosted on a dedicated backend network.
 
-## 🗂️ Structure du dépôt
+## 🗂️ Repository Structure
 
-- [`ansible/`](ansible/) : automatisation infra (inventaire, variables, playbooks, rôles, collections).
-- [`webapp/`](webapp/) : application Symfony + stack Docker (compose, Dockerfile, conf Nginx, code Symfony).
-- [`monitoring/`](monitoring/) : stack de supervision Docker Compose + `.env.example`.
-- [`nextcloud/`](nextcloud/) : stack Nextcloud (compose) + conf Apache + exemple LDAPS.
-- [`docs/`](docs/) : documentation et ressources
+- [`ansible/`](ansible/) : infrastructure automation (inventory, variables, playbooks, roles, collections).
+- [`webapp/`](webapp/) : Symfony application + Docker stack (compose files, Dockerfile, Nginx configuration, Symfony codebase).
+- [`monitoring/`](monitoring/) : Docker Compose monitoring stack + `.env.example`.
+- [`nextcloud/`](nextcloud/) : Nextcloud stack (compose) + Apache configuration + LDAPS example.
+- [`docs/`](docs/) : documentation and resources.
 
-## 🧩 Composants clés
+## 🧩 Key Components
 
-- `Socle commun` : host, users, ssh_hardening, netplan, ufw_firewall, packages, node_exporter, process_exporter.
-- [`easy_rsa`](ansible/roles/easy_rsa/) / [`easy_rsa_certs`](ansible/roles/easy_rsa_certs/) : PKI (CA) + génération de certificats LDAPS et internes (Nextcloud/Wazuh).
-- [`distribute_ca`](ansible/roles/distribute_ca/)  : déploie `ca.crt` dans le trust store des hôtes Linux.
-- [`cloudflare_tunnel`](ansible/roles/cloudflare_tunnel/) : installe/configure cloudflared et un service systemd (token via Vault).
-- [`webapp`](ansible/roles/webapp/) : déploie la webapp Symfony via Docker Compose et génère les fichiers .env nécessaires (secrets via Vault).
-- [`nextcloud`](ansible/roles/nextcloud/) : prépare la configuration Apache et LDAPS pour Nextcloud en conteneur.
-- [`monitoring`](ansible/roles/monitoring/) : déploie la stack Prometheus/Grafana/Alertmanager/Blackbox en Docker Compose.
-- [`wazuh_server_config`](ansible/roles/wazuh_server_config/) : déploie les configurations Wazuh (indexer/manager/dashboard) + rsyslog receiver.
-- [`wazuh_client_config`](ansible/roles/wazuh_client_config/) : déploie une configuration de l'agent Wazuh.
-- [`fail2ban`](ansible/roles/fail2ban/) : Fail2ban sur web01 avec filtres Nginx et action Cloudflare personnalisée.
+- `Common baseline`: host, users, ssh_hardening, netplan, ufw_firewall, packages, node_exporter, process_exporter.
+- [`easy_rsa`](ansible/roles/easy_rsa/) / [`easy_rsa_certs`](ansible/roles/easy_rsa_certs/) : PKI (CA) + LDAPS and internal certificate generation (Nextcloud/Wazuh).
+- [`distribute_ca`](ansible/roles/distribute_ca/) : deploys `ca.crt` into Linux hosts trust stores.
+- [`cloudflare_tunnel`](ansible/roles/cloudflare_tunnel/) : installs/configures cloudflared and its systemd service (token stored in Vault).
+- [`webapp`](ansible/roles/webapp/) : deploys the Symfony web application through Docker Compose and generates required `.env` files (secrets managed with Vault).
+- [`nextcloud`](ansible/roles/nextcloud/) : prepares Apache and LDAPS configuration for containerized Nextcloud.
+- [`monitoring`](ansible/roles/monitoring/) : deploys the Prometheus/Grafana/Alertmanager/Blackbox monitoring stack through Docker Compose.
+- [`wazuh_server_config`](ansible/roles/wazuh_server_config/) : deploys Wazuh configurations (indexer/manager/dashboard) + rsyslog receiver.
+- [`wazuh_client_config`](ansible/roles/wazuh_client_config/) : deploys Wazuh agent configuration.
+- [`fail2ban`](ansible/roles/fail2ban/) : Fail2ban deployment on web01 with Nginx filters and custom Cloudflare action.
 
-## 🔐 Sécurité & secrets
+## 🔐 Security & Secrets
 
-Les secrets sont stockés via Ansible Vault (ex: group_vars/all/vault.yml, host_vars/*/vault.yml).
-​
-Exemples de secrets mentionnés : token Cloudflare (tunnel), token Cloudflare pour Fail2ban, secrets de webapp (APP_SECRET / credentials DB) et secrets Wazuh (cluster key, API key, mot de passe API dashboard).
+Secrets are stored using Ansible Vault (e.g. `group_vars/all/vault.yml`, `host_vars/*/vault.yml`).
 
-## 📄 Licence
+Examples of referenced secrets include:
+- Cloudflare Tunnel token
+- Cloudflare API token for Fail2ban
+- Web application secrets (`APP_SECRET`, database credentials)
+- Wazuh secrets (cluster key, API key, dashboard API password)
 
-Projet de formation (lab). Licence : non définie (tous droits réservés).
+## 📄 License
+
+Training/lab project. License: not defined (all rights reserved).

@@ -1,53 +1,58 @@
 # 🧱 Ansible - ArcticPenguin
 
-Ce dépôt Ansible automatise le déploiement et le durcissement d’une infra Linux et de plusieurs services (PKI Easy-RSA, distribution de CA, monitoring, exporters, Cloudflare Tunnel, Nextcloud, applications, configuration Wazuh et stack web).
+This Ansible repository automates the deployment and hardening of a Linux infrastructure and multiple services (Easy-RSA PKI, CA distribution, monitoring, exporters, Cloudflare Tunnel, Nextcloud, applications, Wazuh configuration, and web stack).
 
-## Contenu
+## Content
 
 |                                                        |                                                 |
 | ------------------------------------------------------ | ----------------------------------------------- |
-| 🧱 Socle commun (users, SSH, netplan, UFW, paquets,..) | 🔐 PKI (Easy-RSA, CA, distribution certificats) |
-| 📈 Monitoring (Prometheus, Grafana, Alertmanager)      | 📦 Exporters (node_exporter, process_exporter)  |
-| 🌐 Cloudflare Tunnel                                   | ☁️ Nextcloud (config, LDAPS)                    |
-| 🛡️ Wazuh Manager (configs)                             | 🔎 Wazuh Agents (configs)                       |
-| 🚫 Fail2ban (jails, filtres, actions)                  | 🌍 Stack web                                    |
+| Common baseline (users, SSH, netplan, UFW, packages)   | PKI (Easy-RSA, CA, certificate distribution)   |
+| Monitoring (Prometheus, Grafana, Alertmanager)         | Exporters (node_exporter, process_exporter)    |
+| Cloudflare Tunnel                                       | Nextcloud (configuration, LDAPS)               |
+| Wazuh Manager (configuration)                           | Wazuh Agents (configuration)                   |
+| Fail2ban (jails, filters, actions)                     | Web stack                                      |
 
-## Prérequis
+## Prerequisites
 
-- Ansible + accès SSH aux hôtes.
-- Collections : `community.docker` et `community.general` (voir `collections/requirements.yml`).
-- Secrets via Ansible Vault (`group_vars/all/vault.yml`, `host_vars/*/vault.yml`).
+- Ansible + SSH access to target hosts.
+- Collections: `community.docker` and `community.general` (see `collections/requirements.yml`).
+- Secrets managed via Ansible Vault (`group_vars/all/vault.yml`, `host_vars/*/vault.yml`).
 
-## Inventaire & variables
+## Inventory & Variables
 
-- Inventaire : `inventory.yml` (groupes `linux_servers` / `linux_desktops`).
-- Variables globales : `group_vars/all/*.yml`.
-- Variables par hôte : `host_vars/<host>.yml`.
+- Inventory: `inventory.yml` (groups `linux_servers` / `linux_desktops`).
+- Global variables: `group_vars/all/*.yml`.
+- Host-specific variables: `host_vars/<host>.yml`.
 
 ## Playbooks
 
-- `playbooks/common.yml` : socle commun (host/users/ssh_hardening/netplan/ufw_firewall/packages/node_exporter/process_exporter).
-- `playbooks/pki.yml` : déploie la PKI (Easy-RSA).
-- `playbooks/certificates.yml` : génère les certificats LDAPS + internes et récupère les artefacts dans `.certificates/`.
-- `playbooks/distributeca.yml` : installe `ca.crt` dans le trust store système.
-- `playbooks/nextcloud.yml` : déploie les configurations Nextcloud sur `nxc01`.
-- `playbooks/monitoring.yml` : stack monitoring sur `mon01`.
-- `playbooks/exporters.yml` : exporters (sauf `mon01` et `arc01`).
-- `playbooks/wazuh_server.yml` : déploie les configurations Wazuh sur `waz01`.
-- `playbooks/wazuh-agents.yml` : déploie la configuration de l'agent Wazuh.
-- `playbooks/cloudflaretunnel.yml` : Cloudflare Tunnel sur `web01`.
-- `playbooks/webapp.yml` : déploie la webapp sur `web01`.
-- `playbooks/fail2ban.yml` : déploie fail2ban sur `web01`.
+- `playbooks/common.yml` : common baseline (host/users/SSH hardening/netplan/UFW/packages/node_exporter/process_exporter).
+- `playbooks/pki.yml` : deploys PKI (Easy-RSA).
+- `playbooks/certificates.yml` : generates LDAPS and internal certificates and retrieves artifacts into `.certificates/`.
+- `playbooks/distributeca.yml` : installs `ca.crt` into the system trust store.
+- `playbooks/nextcloud.yml` : deploys Nextcloud configuration on `nxc01`.
+- `playbooks/monitoring.yml` : monitoring stack on `mon01`.
+- `playbooks/exporters.yml` : exporters deployment (excluding `mon01` and `arc01`).
+- `playbooks/wazuh_server.yml` : deploys Wazuh server configuration on `waz01`.
+- `playbooks/wazuh-agents.yml` : deploys Wazuh agent configuration.
+- `playbooks/cloudflaretunnel.yml` : Cloudflare Tunnel on `web01`.
+- `playbooks/webapp.yml` : deploys the web application on `web01`.
+- `playbooks/fail2ban.yml` : deploys Fail2ban on `web01`.
 
-## Documentation des rôles
+## Role Documentation
 
-Chaque rôle dispose de son propre README.md.
+Each role has its own README.md file.
 
-Exemples :
-- 🌍 Webapp : [roles/webapp/README.md](roles/webapp/README.md)
-- 📈 Monitoring : [roles/monitoring/README.md](roles/monitoring/README.md)
-- 🚫 Fail2ban : [roles/fail2ban/README.md](roles/fail2ban/README.md)
+Examples:
+- Webapp: [roles/webapp/README.md](roles/webapp/README.md)
+- Monitoring: [roles/monitoring/README.md](roles/monitoring/README.md)
+- Fail2ban: [roles/fail2ban/README.md](roles/fail2ban/README.md)
 
+## Commands
+
+Install collections:
+```bash
+ansible-galaxy collection install -r collections/requirements.yml
 ## Commandes
 
 Installer les collections :
@@ -61,7 +66,7 @@ Dry-run (check + diff) :
 ansible-playbook -i inventory.yml playbooks/common.yml -KCD
 ```
 
-Exécuter le socle commun :
+Run common baseline :
 
 ```bash
 ansible-playbook -i inventory.yml playbooks/common.yml -K

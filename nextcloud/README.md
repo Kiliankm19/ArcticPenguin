@@ -1,19 +1,19 @@
 # ☁️ Nextcloud
-## À propos de Nextcloud
+## About Nextcloud
 
-Nextcloud est une plateforme de stockage et de partage de fichiers auto-hébergée. Elle permet la synchronisation de fichiers, le partage sécurisé, la gestion de calendriers et de contacts, ainsi que la collaboration en temps réel. Avec son écosystème d'applications extensible et son accent sur la confidentialité, Nextcloud offre un contrôle total sur vos données personnelles et professionnelles.
+Nextcloud is a self-hosted file storage and sharing platform. It enables file synchronization, secure sharing, calendar and contacts management, as well as real-time collaboration. With its extensible app ecosystem and strong focus on privacy, Nextcloud provides full control over personal and professional data.
 
-## Fonctionnalités
+## Features
 
 | | |
 |---|---|
-| 📁 Synchronisation et partage de fichiers | 📝 Édition collaborative de documents |
-| 🔒 Chiffrement de bout en bout | 🔐 Authentification à deux facteurs |
-| 📧 Mail, calendrier et contacts | 🔌 Écosystème d'applications étendu |
-| 💬 Chat et appels vidéo | 🔄 Contrôle de version des fichiers |
+| File synchronization and sharing | Collaborative document editing |
+| End-to-end encryption | Two-factor authentication |
+| Mail, calendar and contacts | Extensive application ecosystem |
+| Chat and video calls | File versioning |
 
-## Installation avec Docker
+## Installation with Docker
 
-La configuration que nous avons préparée part de l'image Docker officielle. Nous avons ajouté LDAP sur cette image et l'avons mise à disposition sur Docker Hub. Docker Compose utilise cette image pour lancer le conteneur avec la configuration locale pour Nextcloud et Apache avec SSL.
+The configuration we prepared is based on the official Docker image. We added LDAP support to this image and published it on Docker Hub. Docker Compose uses this image to start the container with local configuration for Nextcloud and Apache with SSL enabled.
 
-La configuration des mots de passe et le choix de la base de données se font une fois que Nextcloud est démarré, mais il est possible de mettre ces paramètres dans les fichiers de configuration.
+Password configuration and database selection are performed after Nextcloud startup, although these parameters can also be defined in configuration files.
